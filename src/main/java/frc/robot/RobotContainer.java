@@ -53,7 +53,7 @@ import java.util.Arrays;
 @Logged
 public class RobotContainer {
   @NotLogged private final CommandXboxController m_driver = new CommandXboxController(0);
-  @NotLogged private final CommandXboxController m_mech = new CommandXboxController(1);
+  @NotLogged private final CommandXboxController m_testing = new CommandXboxController(1);
 
   @NotLogged public FuelSim fuelSim;
 
@@ -202,32 +202,32 @@ public class RobotContainer {
 
   /** Adds testing-specific button bindings for subsystem control. */
   public void addTestingBindings() {
-    m_mech
+    m_testing
         .leftTrigger()
         .onTrue(Commands.runOnce(() -> m_intake.setStateTesting(IntakeStates.Intake)))
         .onFalse(Commands.runOnce(() -> m_intake.setStateTesting(IntakeStates.Down)));
 
-    m_mech
+    m_testing
         .a()
         .onTrue(Commands.runOnce(() -> m_indexer.setStateTesting(IndexerStates.Run)))
         .onFalse(Commands.runOnce(() -> m_indexer.setStateTesting(IndexerStates.Idle)));
 
-    m_mech
+    m_testing
         .x()
         .onTrue(Commands.runOnce(() -> m_feeder.setStateTesting(FeederStates.Run)))
         .onFalse(Commands.runOnce(() -> m_feeder.setStateTesting(FeederStates.Idle)));
 
-    m_mech
+    m_testing
         .y()
         .onTrue(Commands.runOnce(() -> m_shooter.setStateTesting(ShooterStates.Test)))
         .onFalse(Commands.runOnce(() -> m_shooter.setStateTesting(ShooterStates.Stop)));
 
-    m_mech
+    m_testing
         .b()
         .onTrue(Commands.runOnce(() -> m_shooter.setStateTesting(ShooterStates.TestFast)))
         .onFalse(Commands.runOnce(() -> m_shooter.setStateTesting(ShooterStates.Stop)));
 
-    m_mech
+    m_testing
         .rightTrigger()
         .onTrue(
             Commands.runOnce(
@@ -246,7 +246,7 @@ public class RobotContainer {
                   m_intake.setStateTesting(IntakeStates.Down);
                 }));
 
-    m_mech
+    m_testing
         .povRight()
         .onTrue(Commands.runOnce(() -> m_intake.setStateTesting(IntakeStates.UpAndIntake)));
   }

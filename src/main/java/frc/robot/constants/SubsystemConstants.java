@@ -37,6 +37,8 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 public class SubsystemConstants {
+  public static final boolean tuningMode = false;
+
   public class IntakeConstants { // Intake
     public class Deployment { // Deployment
       public class Hardware {
